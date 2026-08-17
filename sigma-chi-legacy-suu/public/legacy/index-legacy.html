@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sigma Chi - Southern Utah University</title>
+    
+    <!-- Mobile Redirect Script -->
+    <script>
+        // Function to detect if the user is on a mobile device
+        function isMobileDevice() {
+            const userAgent = navigator.userAgent.toLowerCase();
+            const mobileKeywords = [
+                'android', 'webos', 'iphone', 'ipad', 'ipod', 'blackberry', 'windows phone'
+            ];
+            const isMobileUA = mobileKeywords.some(keyword => userAgent.includes(keyword));
+            const isMobileWidth = window.innerWidth <= 768;
+            return isMobileUA || isMobileWidth;
+        }
+        
+        // Redirect to mobile version if on a mobile device
+        if (isMobileDevice()) {
+            window.location.href = 'mobile-direct.html';
+        }
+    </script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton:wght@400&family=Inter:wght@300;400;500;600;700&family=Bodoni+Moda:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #101010;
+            --text-primary: #F5F5F5;
+            --accent-gold: #D4AF37;
+            --accent-blue: #003B79;
+            --text-secondary: #B0B0B0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(16, 16, 16, 0.95);
+            -webkit-backdrop-filter: blur(10px);
+                    backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(245, 245, 245, 0.1);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+        
+        /* Mobile Link */
+        .mobile-link {
+            padding: 0.5rem 1rem;
+            background-color: var(--accent-gold);
+            color: var(--bg-primary) !important;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-link:hover {
+            background-color: #fff;
+            color: var(--bg-primary) !important;
+            transform: translateY(-2px);
+        }
+
+        /* Mobile Navigation */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu-toggle:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: #FFFFFF;
+            position: relative;
+        }
+
+        .hero-content {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .glitch-text-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Bodoni Moda', serif;
+            font-size: clamp(3rem, 8vw, 8rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: #000000;
+            position: relative;
+            line-height: 1;
+            z-index: 1;
+            text-shadow: 
+                2px 0 0 #000000, -2px 0 0 #000000, 0 2px 0 #000000, 0 -2px 0 #000000,
+                1px 1px 0 #000000, -1px -1px 0 #000000, 1px -1px 0 #000000, -1px 1px 0 #000000,
+                3px 0 0 #000000, -3px 0 0 #000000, 0 3px 0 #000000, 0 -3px 0 #000000;
+        }
+
+        .background-text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform: scaleY(3);
+            font-family: 'Bodoni Moda', serif;
+            font-size: clamp(3rem, 8vw, 8rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #000000;
+            letter-spacing: 0.1em;
+            white-space: nowrap;
+            z-index: 2;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .hero-subtitle {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.2rem;
+            margin-top: 4rem;
+            margin-bottom: 2rem;
+            color: #666666;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .cta-button {
+            font-family: 'Anton', sans-serif;
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: transparent;
+            color: var(--accent-blue);
+            text-decoration: none;
+            border: 2px solid var(--accent-blue);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            background: var(--accent-blue);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 59, 121, 0.3);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 4rem;
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--accent-gold);
+        }
+
+        /* Values Section */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 2rem;
+            border: 1px solid rgba(245, 245, 245, 0.1);
+            background: rgba(245, 245, 245, 0.02);
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-5px);
+        }
+
+        .value-card h3 {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+            letter-spacing: 2px;
+        }
+
+        .value-card p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Brotherhood Section */
+        .brotherhood-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .brotherhood-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .brotherhood-item:hover {
+            border-color: var(--accent-gold);
+            transform: scale(1.02);
+        }
+
+        .brotherhood-item img {
+            width: 100%;
+            height: 100%;
+            -o-object-fit: cover;
+               object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .brotherhood-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .brotherhood-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(16, 16, 16, 0.9));
+            padding: 2rem;
+            color: var(--text-primary);
+        }
+
+        .brotherhood-overlay h3 {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Form Section */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(245, 245, 245, 0.02);
+            padding: 3rem;
+            border: 1px solid rgba(245, 245, 245, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            color: var(--accent-gold);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: transparent;
+            border: 1px solid rgba(245, 245, 245, 0.2);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 10px rgba(0, 59, 121, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: transparent;
+            color: var(--accent-blue);
+            border: 2px solid var(--accent-blue);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--accent-blue);
+            color: var(--text-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 59, 121, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(245, 245, 245, 0.1);
+            margin-top: 4rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+            font-size: 1.5rem;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 640px) {
+            .header {
+                padding: 0.8rem 1rem;
+            }
+            
+            .nav {
+                padding: 0;
+                position: relative;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(16, 16, 16, 0.98);
+                -webkit-backdrop-filter: blur(10px);
+                        backdrop-filter: blur(10px);
+                flex-direction: column;
+                gap: 0;
+                padding: 1rem 0;
+                border-top: 1px solid rgba(245, 245, 245, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .nav-links li {
+                text-align: center;
+                padding: 0.8rem 0;
+                border-bottom: 1px solid rgba(245, 245, 245, 0.05);
+            }
+            
+            .nav-links li:last-child {
+                border-bottom: none;
+            }
+            
+            .nav-links a {
+                font-size: 1rem;
+                display: block;
+                padding: 0.5rem 1rem;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+                height: 100vh;
+            }
+
+            .hero h1 {
+                font-size: clamp(2rem, 12vw, 4rem);
+                letter-spacing: 0.05em;
+                line-height: 1.1;
+            }
+
+            .background-text {
+                display: none;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+                margin-top: 2rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .cta-button {
+                padding: 1.2rem 2rem;
+                font-size: 0.9rem;
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .section {
+                padding: 3rem 1rem;
+            }
+
+            .section-title {
+                font-size: clamp(2rem, 8vw, 3rem);
+                margin-bottom: 2rem;
+            }
+
+            .values-grid,
+            .brotherhood-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .value-card {
+                padding: 1.5rem;
+            }
+
+            .brotherhood-item {
+                min-height: 300px;
+                aspect-ratio: 4/3;
+            }
+
+            .form-container {
+                margin: 0;
+                padding: 1.5rem;
+            }
+
+            .form-group {
+                margin-bottom: 1.5rem;
+            }
+
+            .form-group input,
+            .form-group textarea {
+                padding: 1.2rem;
+                font-size: 1rem;
+            }
+
+            .submit-btn {
+                padding: 1.5rem;
+                font-size: 1rem;
+            }
+
+            .social-links {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (min-width: 641px) and (max-width: 768px) {
+            .nav {
+                padding: 0;
+            }
+            
+            .nav-links {
+                gap: 1.5rem;
+            }
+            
+            .nav-links a {
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                padding: 0 1.5rem;
+            }
+
+            .values-grid,
+            .brotherhood-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .brotherhood-item {
+                min-height: 350px;
+            }
+
+            .form-container {
+                margin: 0 1rem;
+                padding: 2rem;
+            }
+
+            .section {
+                padding: 4rem 1.5rem;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            .brotherhood-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="#" class="logo">SIGMA CHI</a>
+            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                <span>☰</span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#values">VALUES</a></li>
+                <li><a href="#brotherhood">BROTHERHOOD</a></li>
+                <li><a href="#rush-week">RUSH WEEK</a></li>
+                <li><a href="#rush">RUSH</a></li>
+                <li><a href="mobile-direct.html" class="mobile-link">RUSH DIRECTLY</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="glitch-text-container">
+                <h1>RUSH SIGMA CHI</h1>
+                <div class="background-text">RUSH SIGMA CHI</div>
+            </div>
+            <p class="hero-subtitle">Sigma Chi • Southern Utah University</p>
+            <a href="#rush" class="cta-button">JOIN THE BROTHERHOOD</a>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section id="values" class="section">
+        <h2 class="section-title">THREE GREAT AIMS</h2>
+        <div class="values-grid">
+            <div class="value-card">
+                <h3>FRIENDSHIP</h3>
+                <p>We believe that genuine friendship forms the foundation of our brotherhood, creating bonds that last a lifetime and support each member through every challenge and triumph.</p>
+            </div>
+            <div class="value-card">
+                <h3>JUSTICE</h3>
+                <p>We stand for fairness, integrity, and doing what is right, both within our chapter and in our service to the community and world around us.</p>
+            </div>
+            <div class="value-card">
+                <h3>LEARNING</h3>
+                <p>We are committed to academic excellence and personal growth, pushing each other to reach our full potential in all aspects of life.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brotherhood Section -->
+    <section id="brotherhood" class="section">
+        <h2 class="section-title">THE BROTHERHOOD</h2>
+        <div class="brotherhood-grid">
+            <div class="brotherhood-item">
+                <img src="/assets/Phila-CLWLdg9h.jpg" alt="Philanthropy Events">
+                <div class="brotherhood-overlay">
+                    <h3>PHILANTHROPY</h3>
+                    <p>Making a difference in our community</p>
+                </div>
+            </div>
+            <div class="brotherhood-item">
+                <img src="/assets/brother-B8t4cZuJ.jpg" alt="Social Events">
+                <div class="brotherhood-overlay">
+                    <h3>SOCIAL LIFE</h3>
+                    <p>Building memories that last forever</p>
+                </div>
+            </div>
+            <div class="brotherhood-item">
+                <img src="/assets/recruitment--kNxOuB6.jpg" alt="Chapter Events">
+                <div class="brotherhood-overlay">
+                    <h3>CHAPTER EVENTS</h3>
+                    <p>Strengthening our brotherhood bond</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rush Week Section -->
+    <section id="rush-week" class="section">
+        <h2 class="section-title">RUSH WEEK</h2>
+        <div style="text-align: center; padding: 4rem 2rem;">
+            <p style="font-size: 2rem; color: var(--accent-gold); font-weight: 600; text-transform: uppercase; letter-spacing: 2px;">Coming Soon</p>
+            <p style="font-size: 1.2rem; color: var(--text-secondary); margin-top: 1rem; max-width: 600px; margin-left: auto; margin-right: auto;">Stay tuned for exciting rush week events and activities. We'll be announcing dates and details soon!</p>
+        </div>
+    </section>
+
+    <!-- Rush Section -->
+    <section id="rush" class="section">
+        <h2 class="section-title">START YOUR JOURNEY</h2>
+        <div class="form-container">
+            <form id="rushForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">About You</label>
+                    <textarea id="message" name="message" placeholder="Tell us a bit about yourself and why you're interested in Sigma Chi..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">SUBMIT INQUIRY</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="social-links">
+            <a href="#" aria-label="Instagram">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="m16 11.37 0 0.63 0 0.63-5.63 0-5.63 0 0-0.63 0-0.63 5.63 0 5.63 0z"></path>
+                    <path d="m16 11.37 0 0.63 0 0.63-5.63 0-5.63 0 0-0.63 0-0.63 5.63 0 5.63 0z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="m16.5 7.5 0.01 0"></path>
+                </svg>
+            </a>
+            <a href="#" aria-label="Twitter/X">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4l11.733 16h4.267l-11.733-16z"></path>
+                    <path d="m6 4 8 11 4-4-8-11z"></path>
+                </svg>
+            </a>
+        </div>
+        <p class="copyright">© Sigma Chi at SUU</p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle functionality
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            
+            // Update hamburger icon
+            const icon = mobileMenuToggle.querySelector('span');
+            if (navLinks.classList.contains('active')) {
+                icon.textContent = '✕';
+            } else {
+                icon.textContent = '☰';
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuToggle.querySelector('span').textContent = '☰';
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.nav') && navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+                mobileMenuToggle.querySelector('span').textContent = '☰';
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Form submission handler
+        document.getElementById('rushForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simple form validation
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Show success message (in a real application, you'd send this to a server)
+            alert('Thank you for your interest! We will contact you soon about rush events.');
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Header background on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(16, 16, 16, 0.98)';
+            } else {
+                header.style.background = 'rgba(16, 16, 16, 0.95)';
+            }
+        });
+
+        // Parallax effect for hero section (Desktop Only)
+        window.addEventListener('scroll', () => {
+            // Check if the viewport is wider than a typical mobile/tablet breakpoint
+            if (window.innerWidth > 768) {
+                const scrolled = window.pageYOffset;
+                const hero = document.querySelector('.hero');
+                if (hero) {
+                    const rate = scrolled * -0.5;
+                    hero.style.transform = `translateY(${rate}px)`;
+                }
+            } else {
+                // On mobile, ensure the transform is reset to none
+                const hero = document.querySelector('.hero');
+                if (hero) {
+                    hero.style.transform = 'none';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

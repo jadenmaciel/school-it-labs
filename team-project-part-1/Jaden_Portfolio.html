@@ -1,0 +1,217 @@
+<!--
+Student Name: Jaden Maciel-Shapiro
+Date Last Updated: 12/1/2025
+File Name: Jaden_Portfolio.html
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Jaden Maciel-Shapiro - Portfolio</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<!-- Bootstrap 5 CSS -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+	<!-- Bootstrap 5 JS Bundle -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+
+	<!-- Custom Stylesheet -->
+	<link rel="stylesheet" href="css/styles.css">
+
+	<!-- JavaScript -->
+	<script src="scripts/scripts.js"></script>
+
+	<!-- Font Import -->
+	<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+
+</head>
+<body>
+
+  <!-- Header Logo with link to home page -->
+  <header>
+    <a href="index.html"><img src="images/abraham-lincoln_1.jpeg" alt="Site Logo" class="sticky-logo"></a>
+  </header>
+
+	<!-- Standard Navbar-->
+	<nav>
+		<!-- Hamburger Menu icon-->
+		<div class="menu-icon"><a onclick="hamburgerMenu()">&#9776;</a></div>
+
+		<!-- List of Nav Links -->
+		<ul id="nav-links">
+			<li><a href="index.html">Home</a></li>
+			<li><a href="Bill-of-rights.html">Bill Of Rights</a></li>
+			<li><a href="Manifest_Destiny.html" class="active">Manifest Destiny</a></li>
+			<li><a href="World_War_1.html">World War 1</a></li>
+			<li><a href="Great_Depression.html">Great Depression</a></li>
+			<li><a href="World_War_2.html">World War 2</a></li>
+		</ul>
+	</nav>
+
+	<!-- Hero/Header Section: Introduction with headshot -->
+	<section class="container">
+		<div class="row">
+			<div class="col-md-4">
+				<!-- Bootstrap 1: Image utilities (img-fluid for responsiveness, rounded for styling) -->
+				<img src="images/jaden-headshot.jpeg" alt="Jaden Maciel-Shapiro headshot" class="img-fluid rounded" style="max-width: 250px;">
+			</div>
+			<div class="col-md-8">
+				<h1>Jaden Maciel-Shapiro</h1>
+				<p>Email: <a href="mailto:jadenmacielshapiro@gmail.com">jadenmacielshapiro@gmail.com</a></p>
+				<p>Phone: <a href="tel:7024038342">(702) 403-8342</a></p>
+				<p><strong>Cybersecurity Professional | Security Analyst</strong></p>
+				<p>Security Monitoring, KYC/AML and AWS Cloud Guardrails</p>
+				<p>Helping protect financial and government-aligned systems from real-world threats</p>
+			</div>
+		</div>
+	</section>
+
+	<main class="container my-4">
+
+		<!-- Summary Section -->
+		<section id="summary">
+			<h2>Summary</h2>
+			<ul>
+				<li><strong>Early-Career Cybersecurity Professional</strong> | Cloud/SOC-Focused Student with FinTech Experience</li>
+				<li>Experience in KYC/AML review and fraud-risk escalation within regulated FinTech, maintaining audit-ready records and a strong compliance mindset.</li>
+				<li>Hands-on cloud security work with AWS guardrails (IAM least privilege, MFA, CloudTrail, Config, GuardDuty, SNS) to improve logging, detection, and incident response readiness.</li>
+				<li>Secure design and implementation of multi-tenant microservices (Python/FastAPI, Docker, AWS/GCP) using JWT, HMAC, and tenant isolation to protect data and API integrations.</li>
+				<li>Strong communication and customer-facing experience from ISV onboarding, training, and troubleshooting, translating technical security concepts for non-technical stakeholders.</li>
+			</ul>
+		</section>
+
+		<!-- Skills/Experience Section: Unordered list with class="mobile" -->
+		<section id="skills" class="mobile">
+			<h2>Technical Skills & Expertise</h2>
+			<div class="row">
+				<div class="col-md-6">
+					<h3>Security & Cloud</h3>
+					<ul class="mobile">
+						<li>Web Application Security</li>
+						<li>AWS</li>
+						<li>Cloud Computing</li>
+						<li>Cybersecurity Monitoring</li>
+						<li>Integration and Optimization</li>
+					</ul>
+				</div>
+				<div class="col-md-6">
+					<h3>Programming & Platforms</h3>
+					<ul class="mobile">
+						<li>Python</li>
+						<li>Linux Systems</li>
+						<li>Docker</li>
+						<li>Next.js</li>
+						<li>React</li>
+						<li>FastAPI</li>
+						<li>Stripe API</li>
+						<li>Supabase/PostgreSQL</li>
+						<li>Jupyter</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<!-- Education Section: Ordered list with class="mobile" -->
+		<section id="education" class="tablet-desktop">
+			<h2>Education</h2>
+			<ol class="tablet-desktop">
+				<li>
+					<strong>B.S., Cybersecurity; minor, Computer Science</strong> - Expected Apr. 2027<br>
+					Southern Utah University, UT<br>
+					<em>Dean's List (Top 10% of All Students)</em>
+				</li>
+				<li>
+					<strong>A.S., Information Technology</strong> - Expected Apr. 2026<br>
+					Southern Utah University, UT
+				</li>
+			</ol>
+		</section>
+
+		<!-- Relevant Experience Section -->
+		<section id="experience">
+			<h2>Relevant Experience</h2>
+			<h3>Software Developer / Integrated Software Vendor Support Specialist</h3>
+			<p><em>Sep. 2025 – Present | Buzz Financial / ExpiTrans | St. George, UT</em></p>
+			<ul>
+				<li>Serve as primary technical contact for ISV partners, leading secure onboarding, training, and integration support while managing relationships and aligning solutions to partner goals.</li>
+				<li>Review KYC/AML documentation for compliance (FinCEN/FINTRAC/BSA), flag anomalies to Fraud/Risk teams, and maintain audit-ready records as part of broader risk controls.</li>
+				<li>Design and deliver secure software and system improvements—especially a multi-tenant shipping microservice (Python/FastAPI, Docker, AWS/GCP) with JWT/HMAC-based authentication, tenant-scoped authorization, and hardened containers to prevent cross-tenant data exposure.</li>
+				<li>Enhance observability and incident readiness by improving logging for partner and microservice activity to support future SIEM ingestion, reporting, and faster troubleshooting.</li>
+			</ul>
+		</section>
+
+		<!-- Projects Section -->
+		<section id="projects">
+			<h2>Projects</h2>
+
+			<h3>DevSecOps Student Engineer</h3>
+			<p><em>Sep. 2025 - Present | Secure Multi-Tenant Shipping Microservice (Python/FastAPI, Docker, AWS/GCP)</em></p>
+			<ul>
+				<li>Implemented JWT validation, API key workflows, and tenant-scoped middleware in a Python/FastAPI shipping microservice to enforce strict merchant isolation.</li>
+				<li>Added HMAC signature verification and constant-time comparisons to authenticate carrier webhooks (e.g., FedEx, USPS) and reduce spoofing risk.</li>
+				<li>Hardened Docker-based deployments by improving environment/secrets handling and service configuration within AWS/GCP.</li>
+				<li>Structured application logging to support auditability, anomaly detection, and potential SIEM ingestion during incident investigations.</li>
+			</ul>
+
+			<h3>Cloud Security Student Engineer</h3>
+			<p><em>Oct. 2025 - Nov. 2025 | AWS Cloud Guardrails Lab (IAM, Config, GuardDuty, CloudTrail, SNS)</em></p>
+			<ul>
+				<li>Deployed IAM least-privilege policies, enforced MFA, and enabled region-wide CloudTrail logging across an AWS sandbox account.</li>
+				<li>Configured AWS Config, GuardDuty, and SNS alerts to detect risky configurations and suspicious activity, documenting guardrails and mapping them to AWS Well-Architected security best practices.</li>
+			</ul>
+
+			<h3>Security Analyst (Project-Based)</h3>
+			<p><em>Sep. 2025 - Oct. 2025 | SOHO Security Assessment (Network/Endpoint Evaluation)</em></p>
+			<ul>
+				<li>Assessed a small office/home office network—including router, Wi-Fi, firewall, and endpoints—for weak encryption, exposed services, and poor segmentation.</li>
+				<li>Delivered an executive summary and technical report with risk-prioritized remediation, mirroring professional vulnerability assessment outputs.</li>
+			</ul>
+
+			<h3>SOC/IR Lab Analyst</h3>
+			<p><em>Sep. 2025 | DShield IDS Honeypot (Ubuntu, Python, Firewall Rules)</em></p>
+			<ul>
+				<li>Deployed a Linux-based DShield honeypot to capture scanning, brute-force attempts, and other hostile traffic on exposed services.</li>
+				<li>Parsed and trended logs to understand attack frequency, source regions, and recurring patterns, practicing SIEM-style triage and event categorization.</li>
+			</ul>
+
+			<h3>Security Researcher - Windows Hardening</h3>
+			<p><em>Jul. 2025 - Aug. 2025 | Windows Registry Hardening Playbook (System Administration & Policy Enforcement)</em></p>
+			<ul>
+				<li>Applied security-focused registry and Group Policy changes to disable insecure defaults, restrict USB usage, and tighten password/lockout settings on Windows systems.</li>
+				<li>Built a reusable hardening checklist to standardize Windows security baselines and reduce system attack surface.</li>
+			</ul>
+		</section>
+
+		<!-- Certifications Section -->
+		<section id="certifications">
+			<h2>Certifications</h2>
+			<ul>
+				<li>AWS Cloud Quest: Cloud Practitioner</li>
+				<li>Adaptive Leadership Certificate – Sigma Chi KTLW</li>
+				<li>HAZWOPER 40-Hour</li>
+				<li>MSHA</li>
+				<li>eRailSafe</li>
+				<li>BNSF Contractor Safety</li>
+				<li>American Red Cross Deep Water Lifeguard/CPR/AED</li>
+			</ul>
+		</section>
+
+	</main>
+
+	<!-- Footer Section: Contact information -->
+	<footer class="bg-dark text-light py-3 mt-4">
+		<div class="container">
+			<p class="mb-1">
+				<strong>Contact:</strong>
+				<a href="mailto:jadenmacielshapiro@gmail.com" class="text-light">jadenmacielshapiro@gmail.com</a> |
+				<a href="tel:7024038342" class="text-light">(702) 403-8342</a>
+			</p>
+			<p class="mb-0"><small>Worked on by: Jaden Maciel-Shapiro</small></p>
+		</div>
+	</footer>
+
+</body>
+</html>

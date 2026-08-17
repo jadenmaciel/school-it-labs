@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="css/styles.css">
+	<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+	<script src="scripts/scripts.js"></script>
+	<title>Historical Events Website - Home</title>
+</head>
+<body>
+
+	<!-- Header Logo with link to home page -->
+	<header>
+		<a href="index.html"><img src="images/abraham-lincoln_1.jpeg" alt="Site Logo" class="sticky-logo"></a>
+	</header>
+
+	<!-- Standard Navbar-->
+	<nav>
+		<!-- Hamburger Menu icon-->
+		<div class="menu-icon"><a onclick="hamburgerMenu()">&#9776;</a></div>
+
+		<!-- List of Nav Links -->
+		<ul id="nav-links">
+			<li><a href="index.html">Home</a></li>
+			<li><a href="Bill-of-rights.html">Bill Of Rights</a></li>
+			<li><a href="Manifest_Destiny.html" class="active">Manifest Destiny</a></li>
+			<li><a href="World_War_1.html">World War 1</a></li>
+			<li><a href="Great_Depression.html">Great Depression</a></li>
+			<li><a href="World_War_2.html">World War 2</a></li>
+		</ul>
+	</nav>
+
+	<main>
+
+		<h1>Historical Events Website</h1>
+		<p>Welcome to our team project website exploring major events in United States history.</p>
+
+		<!-- Historical Events Grid Section: Displays clickable cards for each historical event page -->
+		<section>
+			<!-- Links to each Page -->
+			<h2>Historical Events</h2>
+			<!-- Grid Container: Responsive layout - 1 column on mobile, 2 on tablet, 3 on desktop -->
+			<div class="grid-container">
+
+				<!-- Bill of Rights Card: Links to page about the first 10 amendments -->
+				<a href="Bill-of-rights.html"><figure>
+					<img src="images/BillOfRightsHome.png" alt="Newspaper with Bill of Rights headline">
+					<figcaption>Bill of Rights</figcaption>
+				</figure></a>
+
+				<!-- Manifest Destiny Card: Links to page about westward expansion ideology -->
+				<a href="Manifest_Destiny.html"><figure>
+					<img src="images/manifest-destiny.png" alt="John Gast's &quot;American Progress&quot;">
+					<figcaption>Manifest Destiny</figcaption>
+				</figure></a>
+
+				<!-- World War I Card: Links to page about the Great War -->
+				<a href="World_War_1.html"><figure>
+					<img src="images/WW1Stamp.png" alt="Stamp depicting WW1 trench warfare">
+					<figcaption>World War I</figcaption>
+				</figure></a>
+
+				<!-- Great Depression Card: Links to page about the economic crisis of the 1930s -->
+				<a href="Great_Depression.html"><figure>
+					<img src="images/great_depression.jpg" alt="Black and white photo of a line of people">
+					<figcaption>Great Depression</figcaption>
+				</figure></a>
+
+				<!-- World War II Card: Links to page about the defining conflict of the 20th century -->
+				<a href="World_War_2.html"><figure>
+					<img src="images/World_War_2.jpeg" alt="Soldiers and a Tank move down a dirt road">
+					<figcaption>World War II</figcaption>
+				</figure></a>
+
+			</div>
+		</section>
+
+		<section>
+			<h2>Team Members</h2>
+			<ul>
+				<li><a href="Jaden_Portfolio.html">Jaden Maciel-Shapiro</a></li>
+				<li><a href="Jason_Resume.html">Jason Maggio</a></li>
+				<li><a href="Jax_Resume.html">Jax Fordham</a></li>
+				<li><a href="William-Barkers_pro.html">William Barker</a></li>
+				<li><a href="zach_portfolio.html">Zach Maggio</a></li>
+			</ul>
+		</section>
+
+		<!-- Historical Events Comparison Table: Visible on tablet and desktop, hidden on mobile -->
+		<section>
+			<h2 class="tablet-desktop">Historical Events Timeline</h2>
+			<table id="Tablet-desktop" class="tablet-desktop">
+				<thead>
+					<tr>
+						<th>Event</th>
+						<th>Year</th>
+						<th>Significance</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>Bill of Rights</td>
+						<td>1791</td>
+						<td>First 10 Amendments to the U.S. Constitution guaranteeing individual freedoms</td>
+					</tr>
+					<tr>
+						<td>Manifest Destiny</td>
+						<td>1845</td>
+						<td>Westward expansion ideology that shaped American territorial growth</td>
+					</tr>
+					<tr>
+						<td>World War I</td>
+						<td>1914-1918</td>
+						<td>Global conflict that established the U.S. as a world power</td>
+					</tr>
+					<tr>
+						<td>Great Depression</td>
+						<td>1929-1939</td>
+						<td>Severe economic crisis that transformed American government and society</td>
+					</tr>
+					<tr>
+						<td>World War II</td>
+						<td>1939-1945</td>
+						<td>Defining conflict that shaped the modern world and American leadership</td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+
+        <h2>Give us your feedback!</h2>
+        <form class="the_table">
+            <fieldset>
+                <legend>User information</legend>
+                <label for="name" class="the_name"> Name</label>
+                <input type="text" id="name" name="userName" placeholder="First and last Name"><br><br>
+                <label for="email" class="the_email"> Email</label>
+                <input type="email" id="email" name="userEmail" placeholder="address@example.com"><br><br>
+                <label for="phone" class="the_phone"> Phone </label>
+                <input type="tel" id="phone" name="userPhone" placeholder="(optional)"><br><br>
+            </fieldset><br>
+
+            <fieldset>
+                <legend>Visuals and Information</legend><br>
+                <label for="rating">Rate our site:</label>
+                <select id="rating" name="rating">
+                    <option>Very Good</option>
+                    <option>Good</option>
+                    <option>Mediocre</option>
+                    <option>Bad</option>
+					<option>Very Bad</option>
+                </select><br><br>
+            </fieldset><br>
+
+			<fieldset>
+                <legend>More</legend><br>
+                <label> Want to see more of:</label><br><br>
+                <input type="checkbox" id="details" name="preferences[]" value="details"><label for="details" class="first">Details</label>
+                <input type="checkbox" id="variety" name="preferences[]" value="variety"><label for="variety" class="second">Variety</label>
+                <input type="checkbox" id="illustrations" name="preferences[]" value="illustrations"><label for="illustrations" class="third">Illustrations</label>
+                <input type="checkbox" id="interactability" name="preferences[]" value="interactability"><label for="interactability">Interactability</label><br><br>
+            </fieldset><br>
+
+
+            <fieldset>
+                <legend>Comments, Questions, Feedback</legend><br>
+                <label for="feedback">General Feedback</label><br>
+                <textarea id="feedback" name="feedback" rows="5" cols="25"></textarea><br>
+                <button type="submit" class="the_button">Submit Feedback</button>
+            </fieldset>
+
+
+
+
+        </form>
+
+	</main>
+
+	<footer>
+		<p>&copy; 2025 U.S. History Project - Team Project Part 1</p>
+		<p>This project is for educational purposes as part of a team assignment.</p>
+		<p>Home page created by team collaboration</p>
+		<div class="social-icons">
+			<a href="https://www.facebook.com/HISTORY/" target="_blank" aria-label="Visit our Facebook page"><i class="fab fa-facebook"></i></a>
+			<a href="https://www.instagram.com/historytv/" target="_blank" aria-label="Visit our Instagram page"><i class="fab fa-instagram"></i></a>
+		</div>
+	</footer>
+</body>
+</html>

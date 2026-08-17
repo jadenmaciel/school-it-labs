@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sigma Chi SUU - Mobile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            overflow-x: hidden;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            background-color: #fff;
+            color: #000;
+        }
+        
+        .mobile-layout {
+            width: 100%;
+            max-width: 430px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            height: 64px;
+            padding: 0 8px;
+            background-color: #000;
+        }
+        
+        .menu-icon {
+            width: 24px;
+            height: 24px;
+            color: white;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+        
+        header h1 {
+            font-weight: 900;
+            color: white;
+            font-size: 2rem;
+            letter-spacing: 0.05em;
+        }
+        
+        .spacer {
+            width: 48px;
+            height: 48px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 64px 0;
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            margin-top: 48px;
+        }
+        
+        .hero-subtitle h2 {
+            font-weight: 900;
+            font-size: 2.5rem;
+        }
+        
+        /* Event Schedule */
+        .schedule {
+            padding: 48px 16px;
+        }
+        
+        .event-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+            text-align: center;
+            font-size: 0.875rem;
+            margin-bottom: 32px;
+        }
+        
+        .event-date {
+            width: 25%;
+        }
+        
+        .event-location {
+            width: 33%;
+        }
+        
+        .event-name {
+            width: 33%;
+        }
+        
+        .cta-button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 48px;
+            background-color: #000;
+            color: white;
+            border: none;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 48px;
+            text-decoration: none;
+        }
+        
+        /* Three Great Aims */
+        .aims {
+            padding: 48px 0;
+        }
+        
+        .aims img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            padding: 0 16px;
+        }
+        
+        .aims h2 {
+            font-weight: 900;
+            font-size: 2.5rem;
+            text-align: center;
+            margin: 32px 0 40px;
+        }
+        
+        .aim-card {
+            padding: 0 16px;
+            margin-bottom: 48px;
+        }
+        
+        .aim-title {
+            font-weight: 900;
+            font-size: 2rem;
+        }
+        
+        .aim-description {
+            font-weight: 500;
+            font-size: 1rem;
+            text-align: right;
+            margin-top: 16px;
+            line-height: 1.5;
+        }
+        
+        /* Brotherhood */
+        .brotherhood {
+            padding: 48px 0;
+        }
+        
+        .brotherhood h2 {
+            font-weight: 900;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        
+        .activity {
+            position: relative;
+            margin: 32px 0 48px;
+        }
+        
+        .activity-wrapper {
+            position: relative;
+            width: 100%;
+            margin-top: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .activity-card {
+            position: relative;
+        }
+        
+        .activity-title-left {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%) rotate(-90deg);
+            font-weight: 700;
+            font-size: 1.5rem;
+            white-space: nowrap;
+        }
+        
+        .activity-title-right {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%) rotate(90deg);
+            font-weight: 700;
+            font-size: 1.5rem;
+            white-space: nowrap;
+        }
+
+        /* Specific positioning for each section */
+        .philanthropy .activity-title-left {
+            left: -70px;
+        }
+        
+        .chapter-events .activity-title-right {
+            right: -85px;
+        }
+        
+        .social-life .activity-title-left {
+            left: -50px;
+        }
+        
+        .activity img {
+            width: 100%;
+            height: auto;
+        }
+        
+        .activity-card img {
+            width: 100%;
+            height: auto;
+        }
+        
+        .activity-wrapper.activity-left .activity-card img {
+            padding-left: 48px;
+        }
+        
+        .activity-wrapper.activity-right .activity-card img {
+            padding-right: 48px;
+        }
+        
+        .activity-caption-left {
+            text-align: left;
+            padding-left: 32px;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+        
+        .activity-caption-right {
+            text-align: right;
+            padding-right: 32px;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+        
+        /* Contact Form */
+        .contact {
+            padding: 48px 16px;
+        }
+        
+        .contact-card {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 24px;
+            border-radius: 8px;
+            width: 100%;
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 8px 12px;
+            background-color: white;
+            color: black;
+            border: none;
+            border-radius: 4px;
+        }
+        
+        .form-textarea {
+            width: 100%;
+            padding: 8px 12px;
+            background-color: white;
+            color: black;
+            border: none;
+            border-radius: 4px;
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .submit-button {
+            width: 100%;
+            height: 48px;
+            background-color: white;
+            color: black;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: black;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            gap: 16px;
+            text-align: center;
+        }
+        
+        .copyright {
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .social-link {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .credits {
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        /* Dropdown Menu Styles */
+        /* The container for the dropdown, hidden by default */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 50px; /* Adjust as needed to position it below the header */
+            left: 10px; /* Adjust as needed */
+            background-color: #ffffff;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 100; /* Ensures it appears above other content */
+            border-radius: 5px;
+        }
+
+        /* Style for the link inside the dropdown */
+        .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block; /* Makes the whole area clickable */
+        }
+
+        /* Change color on hover */
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* This class will be added by JavaScript to show the menu */
+        .show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-layout">
+        <!-- Header -->
+        <header>
+            <button class="menu-icon" id="hamburger-btn">☰</button>
+            <div id="dropdown-menu" class="dropdown-content">
+                <a href="https://www.sigmachisuu.com/" target="_blank" rel="noopener noreferrer">Main Page</a>
+            </div>
+            <h1>SIGMA CHI</h1>
+            <div class="spacer"></div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-title">
+                <img src="mainName.png" alt="Rush Sigma Chi" style="width: 100%; max-width: 400px; height: auto; display: block; margin: 0 auto;">
+            </div>
+            <div class="hero-subtitle">
+                <h2>2025 FALL</h2>
+                <h2>RUSH WEEK</h2>
+            </div>
+        </section>
+
+        <!-- Event Schedule -->
+        <section class="schedule">
+            <div class="event-row">
+                <div class="event-date">SEP 8</div>
+                <div class="event-location">MAIN QUAD</div>
+                <div class="event-name">MEET THE SIGS</div>
+            </div>
+            <div class="event-row">
+                <div class="event-date">SEP 9</div>
+                <div class="event-location">TBA</div>
+                <div class="event-name">CASINO NIGHT</div>
+            </div>
+            <div class="event-row">
+                <div class="event-date">SEP 10</div>
+                <div class="event-location">FIELDS NEAR GYM</div>
+                <div class="event-name">FLAG FOOTBALL</div>
+            </div>
+            <div class="event-row">
+                <div class="event-date">SEP 11</div>
+                <div class="event-location">OFF-CAMPUS</div>
+                <div class="event-name">LITERATURE BONFIRE</div>
+            </div>
+            <div class="event-row">
+                <div class="event-date">SEP 12</div>
+                <div class="event-location">WILL BE TEXTED</div>
+                <div class="event-name">INVITE DINNER</div>
+            </div>
+            
+            <a href="#join-form" class="cta-button">JOIN THE BROTHERHOOD</a>
+        </section>
+
+        <!-- Three Great Aims -->
+        <section class="aims">
+            <img src="IMG_2767.jpg" alt="Fraternity members at campus activities">
+            <h2><img src="THREE_GREAT_AIMS.png" alt="The Three Great Aims" style="width: 100%; max-width: 450px; height: auto; display: block; margin: 0 auto;"></h2>
+            
+            <div class="aim-card">
+                <h3 class="aim-title">FRIENDSHIP</h3>
+                <p class="aim-description">
+                    When the Founders came together to form the Fraternity in 1855, one of the core beliefs that each shared 
+                    with the group was mutual friendship. Their quality of character and their practice of core values and 
+                    proper manners formed a close-knit brotherhood.
+                </p>
+            </div>
+            
+            <div class="aim-card">
+                <h3 class="aim-title">JUSTICE</h3>
+                <p class="aim-description">
+                    Doing the right thing, above anything else, was the sole reason for the birth of the Fraternity. Standing 
+                    true to their belief of integrity, six of Sigma Chi's Founders left the Delta Kappa Epsilon 
+                    Fraternity because they wanted to stay true to principle.
+                </p>
+            </div>
+            
+            <div class="aim-card">
+                <h3 class="aim-title">LEARNING</h3>
+                <p class="aim-description">
+                    The Fraternity best serves its purpose by implementing programs that foster leadership, build character 
+                    and promote positive relationship skills, which in turn, enable our members to become productive 
+                    and caring participants in their families, colleges, and communities.
+                </p>
+            </div>
+        </section>
+
+        <!-- Brotherhood -->
+        <section class="brotherhood">
+            <h2><img src="THE_BROTHERHOOD.png" alt="The Brotherhood" style="width: 100%; max-width: 380px; height: auto; display: block; margin: 0 auto;"></h2>
+            
+            <!-- Philanthropy -->
+            <div class="activity-wrapper activity-left philanthropy">
+                <div class="activity-card">
+                    <img src="Phila.jpg" alt="Philanthropy event">
+                    <p class="activity-caption-right">Making a difference in our community</p>
+                </div>
+                <div class="activity-title-left">PHILANTHROPY</div>
+            </div>
+            
+            <!-- Chapter Events -->
+            <div class="activity-wrapper activity-right chapter-events">
+                <div class="activity-card">
+                    <img src="recruitment.jpg" alt="Chapter event">
+                    <p class="activity-caption-left">Strengthening our brotherhood bond</p>
+                </div>
+                <div class="activity-title-right">CHAPTER EVENTS</div>
+            </div>
+            
+            <!-- Social Life -->
+            <div class="activity-wrapper activity-left social-life">
+                <div class="activity-card">
+                    <img src="brother.jpg" alt="Social life event">
+                    <p class="activity-caption-right">Building memories that last forever</p>
+                </div>
+                <div class="activity-title-left">SOCIAL LIFE</div>
+            </div>
+        </section>
+
+        <!-- Contact Form -->
+        <section class="contact">
+            <div id="join-form" class="contact-card">
+                <form>
+                    <div class="form-group">
+                        <label class="form-label" for="fullName">FULL NAME</label>
+                        <input type="text" id="fullName" class="form-input" placeholder="John Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="email">EMAIL ADDRESS</label>
+                        <input type="email" id="email" class="form-input" placeholder="john.doe@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="phone">PHONE NUMBER</label>
+                        <input type="tel" id="phone" class="form-input" placeholder="(123) 456-7890">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="about">ABOUT YOU</label>
+                        <textarea id="about" class="form-textarea" placeholder="Tell us a bit about yourself..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-button">Submit</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p class="copyright">© Sigma Chi at SUU</p>
+            <div class="social-links">
+                <a href="https://www.instagram.com/susigmachi/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiByeD0iNSIgcnk9IjUiPjwvcmVjdD48cGF0aCBkPSJNMTYgMTEuMzdBNC40IDQuNCAwIDEgMSAxMS42IDcgNC40IDQuNCAwIDAgMSAxNiAxMS4zN1oiPjwvcGF0aD48bGluZSB4MT0iMTcuNSIgeTE9IjYuNSIgeDI9IjE3LjUiIHkyPSI2LjUiPjwvbGluZT48L3N2Zz4=" alt="Instagram Logo" style="width: 32px; height: 32px;">
+                </a>
+            </div>
+            <p class="credits">By: Jaden Maciel-Shapiro</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Wait for the document to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // Get the button and the dropdown menu elements
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const dropdownMenu = document.getElementById('dropdown-menu');
+
+            // When the hamburger button is clicked, toggle the 'show' class on the menu
+            hamburgerBtn.addEventListener('click', function(event) {
+                event.stopPropagation(); // Prevents the window click event from firing immediately
+                dropdownMenu.classList.toggle('show');
+            });
+
+            // Close the dropdown if the user clicks anywhere else on the page
+            window.addEventListener('click', function(event) {
+                if (dropdownMenu.classList.contains('show')) {
+                    dropdownMenu.classList.remove('show');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

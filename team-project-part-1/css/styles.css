@@ -1,0 +1,440 @@
+/*
+group: history team.
+date: 12/5/2025
+*/
+
+/*css reset*/
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+  padding: 0;
+}
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-family: 'Roboto', serif;
+}
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+input, button, textarea, select {
+  font: inherit;
+}
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+p {
+  text-wrap: pretty;
+}
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+#root, #__next {
+  isolation: isolate;
+}
+
+/* Styles */
+
+/* Main Styles */
+main {
+  background-color: #E0D3BF;
+  padding: 2%;
+}
+
+h1 {
+  font-size: 2.5em;
+  text-align: center;
+}
+
+article p { /* add spaces between large paragraphs */
+  padding-bottom: 2%;
+}
+
+main ul {
+  padding-left: 2rem;
+}
+
+img {
+  width: 100%;
+  height: auto;
+}
+
+footer {
+  background-color: #C5BBBB;
+  padding: 5%;
+}
+
+.clearfix::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Mobile-first */
+.mobile {
+  display: block; /* show mobile content on phones */
+}
+
+#Tablet-desktop {
+  display: none; /* hide table on phones */
+}
+
+
+/* Sticky Logo */
+.sticky-logo {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  height: 50px;
+  width: auto;
+  z-index: 1000;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Table Caption Styles for Great Depression Table */
+#Tablet-desktop table caption {
+  font-weight: bold !important;
+  font-size: 1.1em !important;
+  padding: 0.5em 0;
+}
+
+/* Social Media Icons */
+.social-icons {
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.social-icons a {
+  color: #5A5555;
+  font-size: 1.5rem;
+  margin: 0 0.5rem;
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #A0936f;
+  transform: scale(1.2);
+}
+
+/* Nav Styles */
+nav:hover {
+  background-color: #5A5555;
+}
+
+nav ul {
+  display: none;
+}
+
+nav li {
+  display: block;
+  background-color: #C0B38f;
+  border: 1px solid black;
+  list-style: none;
+}
+
+nav li a {
+  color: black;
+  text-decoration: none;
+  padding-left: 2%;
+}
+
+.menu-icon {
+  height: 2rem;
+}
+
+.menu-icon a {
+  display: inline-block;
+  position: absolute;
+  font-size: 1.25rem;
+  height: 1.8rem;
+  width: 1.8rem;
+  background-color: #A0936f;
+  border-radius: 8px;
+  text-align: center;
+  right: 1%;
+  margin-top: 0.1rem;
+  user-select: none;
+}
+
+/* Styles for the Home Page */
+/* Grid Layout */
+.grid-container {
+  display: grid;
+  grid-template-columns: auto;
+  column-gap: 2%;
+  place-items: center;
+}
+
+.grid-container a {
+  text-decoration: none;
+  align-self: center;
+}
+
+.grid-container img {
+  width: 100%;
+  height: auto;
+}
+
+.grid-container figcaption {
+  color: black;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Animations for Grid Images */
+/* Animation 1: Fade-in with scale effect for odd grid items */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Animation 2: Slide up effect for even grid items */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Apply fade-in scale animation to odd grid items */
+.grid-container a:nth-child(odd) {
+  animation: fadeInScale 0.8s ease-out;
+}
+
+/* Apply slide up animation to even grid items */
+.grid-container a:nth-child(even) {
+  animation: slideUp 0.8s ease-out;
+}
+
+/* Styles for WWI Page */
+.quiz-ans {
+  display: none;
+  padding-left: 2%;
+}
+
+.quiz-btn {
+  padding: 0.5% 1%;
+  background-color: #D0C39F;
+  border-radius: 8px;
+}
+
+/* Table Styles */
+#Tablet-desktop {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+}
+
+#Tablet-desktop th,
+#Tablet-desktop td {
+  border: 1px solid #5A5555;
+  padding: 0.75rem;
+  text-align: left;
+}
+
+#Tablet-desktop th {
+  background-color: #A0936f;
+  color: #f6eee4;
+  font-weight: bold;
+}
+
+#Tablet-desktop tr:nth-child(even) {
+  background-color: #D0C39F;
+}
+
+#Tablet-desktop tr:hover {
+  background-color: #C0B38f;
+}
+
+/* Mobile Styles (Default) */
+/* Hide tablet-desktop elements on mobile by default */
+.tablet-desktop {
+  display: none;
+}
+
+/* Mobile elements are visible by default (no need to explicitly show) */
+
+
+/* Tablet Styles */
+@media screen and (min-width: 630px) {
+  .mobile {
+    display: none;
+  }
+  .tablet-desktop {
+    display: block;
+  }
+
+#Tablet-desktop {
+  display: block;
+}
+
+  /* Tablet Nav Styles */
+  .menu-icon {
+    display: none;
+  }
+
+  nav ul {
+    display: block;
+  }
+
+  nav li {
+    display: inline-block;
+    border: none;
+    padding: 0.5em 0;
+    width: 100%;
+    max-width: 16%;
+    text-align: center;
+    
+    background-color: rgba(255, 255, 255, 0);
+    border-radius: 5px;
+  }
+
+  nav li a {
+    padding: 0;
+    font-weight: bold;
+    color: #5A5555;
+  }
+
+  nav:hover a {
+    color: #f6eee4;
+  }
+
+  /* Tablet Grid Styles */
+  .grid-container {
+    grid-template-columns: auto auto;
+  }
+
+  /* CUSTOM STYLE 1: Make a main page image smaller and centered */
+  .body-img {
+    width: 80%;
+    margin: auto;
+  }
+
+  /* CUSTOM STYLE 2: Add subtle box shadow to grid images for depth */
+  .grid-container img {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+  }
+}
+
+/* Desktop Styles */
+@media screen and (min-width: 1015px) {
+  .mobile {
+    display: none;
+  }
+  .tablet-desktop {
+    display: block;
+  }
+
+  #Tablet-desktop {
+    display: block;
+  }
+  
+  nav li:hover {
+    background-color: #A0936f;
+  }
+
+  nav li:hover a {
+    color: #5A5555 !important;
+  }
+
+  nav li:active {
+    opacity: .5;
+  }
+
+  /* Custom Style #1: Move a main page image to the left and wrap text to the right */
+  .body-img {
+    width: 50%;
+    margin: 0;
+    padding: 0 3%;
+    float: left;
+  }
+
+  /* Custom Style #2: Left Border */
+  section {
+    border-left: 4px solid #A0936f;
+    padding-left: 1rem;
+    margin: 1rem 0;
+  }
+
+  /* Custom Style #3: Hover scaling effect on great depression table */
+  #Tablet-desktop tbody tr:hover {
+    transform: scale(1.01);
+    transition: transform 0.2s ease;
+  }
+
+  /* Desktop Grid Styles */
+  .grid-container {
+    grid-template-columns: auto auto auto;
+  }
+  
+/* for portfolio image */
+  .portfolio-img { 
+    max-width: 200px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 5px;
+  }
+
+/* Image Animation #2 */
+@keyframes fadeZoom {  /* Animation for Great Depression Image */
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.gd-img {   /* Apply animation to the image */
+  animation: fadeZoom 1.2s ease-out;
+}
+
+  
+}
+/* Image Animation #1*/
+.free bill of wright photo {
+ opacity: 0;
+animation-name: fadeIn;
+animation-duration: 2s; 
+ animation-iteration-count: 1;
+animation-fill-mode: forwards; 
+}
+@keyframes fadeIn {/*free bill of wright photo*/
+  from {
+    opacity: 0; /* Starts completely transparent */
+  }
+  to {
+    opacity: 1; /* Ends completely visible */
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

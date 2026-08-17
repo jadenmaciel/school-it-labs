@@ -1,0 +1,45 @@
+name: Markdown checks and "Last updated" stamp
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 17 * * *"   # daily UTC
+
+permissions:
+  contents: write
+
+jobs:
+  lint-and-stamp:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install markdownlint-cli
+        run: npm i -g markdownlint-cli@0.42.0
+
+      - name: Lint Markdown (non-blocking)
+        run: markdownlint "**/*.md" || true
+
+      - name: Update "Last updated" badge date in README
+        id: stamp
+        run: |
+          DATE=$(date -u +"%Y--%m--%d")
+          sed -i -E "s|(last%20updated-)[0-9]{4}--[0-9]{2}--[0-9]{2}(-informational)|\\1${DATE}\\2|g" README.md
+          if ! git diff --quiet -- README.md; then
+            echo "changed=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Commit badge update
+        if: steps.stamp.outputs.changed == 'true'
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "docs: update Last updated badge"
+          file_pattern: README.md
+
